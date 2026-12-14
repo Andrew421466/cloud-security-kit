@@ -1,0 +1,18 @@
+{
+  "GroupName": "DB-SG-wide-open",
+  "VpcId": "vpc-0a1b071b008137b4c",
+  "Description": "Insecure database security group allowing MySQL TCP 3306 from 0.0.0.0/0",
+  "IpPermissions": [
+    {
+      "IpProtocol": "tcp",
+      "FromPort": 3306,
+      "ToPort": 3306,
+      "IpRanges": [
+        {
+          "CidrIp": "0.0.0.0/0",
+          "Description": "MySQL open to 0.0.0.0/0 (insecure)"
+        }
+      ]
+    }
+  ]
+}

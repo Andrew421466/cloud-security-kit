@@ -1,0 +1,29 @@
+{
+  "GroupName": "WebTierSG-baseline",
+  "VpcId": "vpc-0a1b071b008137b4c",
+  "Description": "Acceptable web tier allowing HTTP (80) and HTTPS (443) from 0.0.0.0/0",
+  "IpPermissions": [
+    {
+      "IpProtocol": "tcp",
+      "FromPort": 80,
+      "ToPort": 80,
+      "IpRanges": [
+        {
+          "CidrIp": "0.0.0.0/0",
+          "Description": "Expected public HTTP traffic"
+        }
+      ]
+    },
+    {
+      "IpProtocol": "tcp",
+      "FromPort": 443,
+      "ToPort": 443,
+      "IpRanges": [
+        {
+          "CidrIp": "0.0.0.0/0",
+          "Description": "Expected public HTTPS traffic"
+        }
+      ]
+    }
+  ]
+}

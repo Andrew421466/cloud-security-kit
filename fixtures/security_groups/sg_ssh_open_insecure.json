@@ -1,0 +1,18 @@
+{
+  "GroupName": "ssh-open-demo",
+  "VpcId": "vpc-0a1b071b008137b4c",
+  "Description": "Insecure rule allowing SSH (TCP 22) from any IPv4 address",
+  "IpPermissions": [
+    {
+      "IpProtocol": "tcp",
+      "FromPort": 22,
+      "ToPort": 22,
+      "IpRanges": [
+        {
+          "CidrIp": "0.0.0.0/0",
+          "Description": "SSH open to 0.0.0.0/0 (insecure)"
+        }
+      ]
+    }
+  ]
+}

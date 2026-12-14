@@ -1,0 +1,13 @@
+{
+  "DBInstanceIdentifier": "events-db-public-demo",
+  "DBName": "events",
+  "Engine": "mysql",
+  "Port": 3306,
+  "PubliclyAccessible": true,
+  "VpcSecurityGroups": [
+    {
+      "VpcSecurityGroupId": "sg-019465ca93675c488",
+      "Status": "active"
+    }
+  ]
+}
