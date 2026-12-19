@@ -1,0 +1,10 @@
+{
+  "DBInstanceIdentifier": "events-db-wrong-sg",
+  "Engine": "mysql",
+  "PubliclyAccessible": false,
+  "StorageEncrypted": true,
+  "VpcSecurityGroupIds": [
+    "sg-0123456789abcdef0"
+  ],
+  "AllowedBackendSecurityGroup": "sg-0fedcba9876543210"
+}

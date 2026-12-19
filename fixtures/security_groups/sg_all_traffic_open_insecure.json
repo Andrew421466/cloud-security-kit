@@ -1,0 +1,15 @@
+{
+  "GroupId": "sg-0999888777666555b",
+  "GroupName": "open-all-ports",
+  "VpcId": "vpc-0111222333444555a",
+  "Description": "All protocols and ports open to 0.0.0.0/0",
+  "IngressRules": [
+    {
+      "IpProtocol": "-1",
+      "FromPort": 0,
+      "ToPort": 65535,
+      "CidrIp": "0.0.0.0/0",
+      "Description": "Unrestricted ingress"
+    }
+  ]
+}

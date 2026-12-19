@@ -1,0 +1,55 @@
+{
+  "finding_count": 5,
+  "findings": [
+    {
+      "rule_id": "IAM-001",
+      "category": "iam",
+      "severity": "HIGH",
+      "resource": "iam_wildcard_admin_insecure (Statement: WildcardAdminAccess)",
+      "file_path": "fixtures/iam/iam_wildcard_admin_insecure.json",
+      "message": "Allow statement grants wildcard Action ('*') across wildcard Resource ('*'), resulting in overly broad / full administrative privileges.",
+      "impact": "Grants overly broad permissions that can enable privilege escalation, unintended resource access, or a wider blast radius if credentials or workloads are compromised.",
+      "remediation": "Replace wildcard ('*') actions and resources with least-privilege permissions scoped to specific AWS actions, resource ARNs, and required conditions."
+    },
+    {
+      "rule_id": "RDS-001",
+      "category": "rds",
+      "severity": "HIGH",
+      "resource": "events-db-public-demo",
+      "file_path": "fixtures/rds/rds_public_insecure.json",
+      "message": "RDS instance has PubliclyAccessible set to true.",
+      "impact": "Increases attack surface against the database tier and risks unauthorized access, data exposure, or lateral movement if credentials or network controls are weak.",
+      "remediation": "Keep databases in private subnets with PubliclyAccessible set to false, and restrict ingress using security group references from only the authorized backend/application tier."
+    },
+    {
+      "rule_id": "RDS-002",
+      "category": "rds",
+      "severity": "MEDIUM",
+      "resource": "events-db-wrong-sg",
+      "file_path": "fixtures/rds/rds_wrong_backend_sg_insecure.json",
+      "message": "RDS instance security groups (none) do not include expected backend security group 'sg-0fedcba9876543210'.",
+      "impact": "Increases attack surface against the database tier and risks unauthorized access, data exposure, or lateral movement if credentials or network controls are weak.",
+      "remediation": "Keep databases in private subnets with PubliclyAccessible set to false, and restrict ingress using security group references from only the authorized backend/application tier."
+    },
+    {
+      "rule_id": "SG-002",
+      "category": "security_groups",
+      "severity": "HIGH",
+      "resource": "DB-SG-wide-open",
+      "file_path": "fixtures/security_groups/sg_rds_open_insecure.json",
+      "message": "Ingress rule exposes restricted port(s) [3306] to 0.0.0.0/0.",
+      "impact": "Increases attack surface against the database tier and risks unauthorized access, data exposure, or lateral movement if credentials or network controls are weak.",
+      "remediation": "Keep databases in private subnets with PubliclyAccessible set to false, and restrict ingress using security group references from only the authorized backend/application tier."
+    },
+    {
+      "rule_id": "SG-001",
+      "category": "security_groups",
+      "severity": "HIGH",
+      "resource": "ssh-open-demo",
+      "file_path": "fixtures/security_groups/sg_ssh_open_insecure.json",
+      "message": "Ingress rule exposes SSH (port 22) to 0.0.0.0/0.",
+      "impact": "Exposes remote shell access to automated internet scanning, credential brute-force attempts, or exploitation of SSH/OS vulnerabilities, increasing risk of host compromise.",
+      "remediation": "Avoid exposing SSH (port 22) to 0.0.0.0/0 or ::/0. Use AWS SSM Session Manager for administrative access or restrict access tightly to approved admin/bastion ranges using least privilege."
+    }
+  ]
+}

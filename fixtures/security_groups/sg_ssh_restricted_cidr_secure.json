@@ -1,0 +1,15 @@
+{
+  "GroupId": "sg-0444555666777888a",
+  "GroupName": "bastion-ssh-restricted",
+  "VpcId": "vpc-0111222333444555a",
+  "Description": "SSH restricted to approved CIDR",
+  "IngressRules": [
+    {
+      "IpProtocol": "tcp",
+      "FromPort": 22,
+      "ToPort": 22,
+      "CidrIp": "128.206.10.0/24",
+      "Description": "Restricted admin CIDR"
+    }
+  ]
+}
