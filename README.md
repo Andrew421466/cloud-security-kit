@@ -30,17 +30,6 @@ Intended to be an offline Python 3.12 static configuration analyzer for local AW
 
 `python3 -m unittest discover -s tests -v`
 
-## Benchmark Evaluation & Documentation
-
-Baseline evaluation was executed across 11 JSON fixtures (7 original baseline fixtures and 4 added edge/negative fixtures) with output saved in `benchmark_output.json`:
-
-- **Confusion Matrix:** `TP = 5`, `FP = 0`, `FN = 2`, `TN = 4`
-- **Precision:** `100.0%` (`5 / 5`)
-- **Recall:** `71.4%` (`5 / 7`)
-- **Active Findings:** `SG-001` (HIGH), `SG-002` (HIGH), `RDS-001` (HIGH), `RDS-002` (MEDIUM), `IAM-001` (HIGH)
-- **Comparison Matrix Doc:** [Cloud Security Kit - Benchmark Comparison Table](https://docs.google.com/document/d/1LHhNs1PLrrk09fEQIhfr7J1JkcumGGNAfDV0eHT3P4U/edit)
-- **Metrics & Limitations Doc:** [Cloud Security Kit - Evaluation Metrics, Rule Coverage, and Limitations](https://docs.google.com/document/d/1ThvcxLafu_jpeBYTKbxZDHQUJsnYrRAmFoa4R3zcBT8/edit)
-
 ## Known Limitations & Future Work
 
 - **All-protocol / all-port Security Group ingress:** `fixtures/security_groups/sg_all_traffic_open_insecure.json` (`IpProtocol: "-1"`, ports `0-65535`, `0.0.0.0/0`) is currently a false negative.
